@@ -1,6 +1,6 @@
 # Federico Thiella
 
-Sito accademico bilingue in HTML e CSS. La pagina iniziale è in italiano. La versione inglese si trova in `en/index.html`.
+Sito accademico bilingue in HTML e CSS. Alla prima visita, la pagina iniziale usa l’italiano se è la lingua preferita del browser e apre la versione inglese (`en/index.html`) negli altri casi. I pulsanti IT ed EN salvano la scelta per le visite successive nello stesso browser.
 
 ## Pubblicazione su GitHub Pages
 

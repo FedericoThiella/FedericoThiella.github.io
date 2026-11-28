@@ -4,6 +4,8 @@ from content import PAPERS, CV, TALKS, EMAIL, SPIE, VISITS
 
 base = Path(__file__).resolve().parents[1]
 root = base / 'dist' if (base / 'dist').is_dir() else base
+SITE_URL = 'https://federicothiella.github.io'
+PAGES = {'it': 'index.html', 'en': 'en/index.html'}
 ICONS = {
   "doc": '<path d="M5 3h9l5 5v13H5z M14 3v6h5 M8 13h8 M8 16h6"/>',
   "mail": '<rect x="2.5" y="5" width="19" height="14" rx="1.2"/><path d="m3.5 6 8.5 7 8.5-7"/>',
@@ -21,13 +23,18 @@ def build(lang):
     def t(it,english):
         return english if en else it
     prefix="../" if en else ""
-    other="../index.html" if en else "en/index.html"
+    other=prefix + PAGES[t('en', 'it')]
+    canonical = f'{SITE_URL}/{PAGES[lang]}'
+    alternates = '\n'.join(
+        f'<link rel="alternate" hreflang="{language}" href="{SITE_URL}/{path}">'
+        for language, path in PAGES.items()
+    )
     pdf=f'{prefix}assets/Federico-Thiella-CV-{lang.upper()}.pdf'
     home=t('Profilo','Profile')
     pubs=t('Pubblicazioni','Publications')
     talks=t('Seminari','Talks')
     visits=t('Visite','Visits')
-    switch=f'<a lang="{t("en","it")}" hreflang="{t("en","it")}" class="language" href="{other}" aria-label="{t("English version","Versione italiana")}">{t("EN","IT")}</a>'
+    switch=f'<a lang="{t("en","it")}" hreflang="{t("en","it")}" class="language" href="{other}?lang={t("en","it")}" aria-label="{t("English version","Versione italiana")}">{t("EN","IT")}</a>'
     nav=''.join(f'<a href="#{key}">{label}</a>' for key,label in [('profilo',home),('pubblicazioni',pubs),('curriculum','Curriculum'),('seminari',talks),('visite',visits)])
     papers=[]
     for idx,title,date_it,date_en,it,eng in PAPERS:
@@ -40,8 +47,8 @@ def build(lang):
 </article>''')
     chrono=[]
     for dateit,dateen,degreeit,degreeen,inst_it,inst_en,details_it,details_en in CV:
-        more=t(details_it,details_en).replace('Supervisore: Daniele Angella. Co-supervisore: Fiammetta Battaglia.','Con Daniele Angella (supervisore) e Fiammetta Battaglia (co-supervisore).').replace('Supervisor: Daniele Angella. Co-supervisor: Fiammetta Battaglia.','With Daniele Angella (supervisor) and Fiammetta Battaglia (co-supervisor).')
-        chrono.append(f'<article class="entry"><div class="date">{t(dateit,dateen)}</div><h3>{t(degreeit,degreeen)}</h3><p>{t(inst_it,inst_en)}</p>{f"<p class=details>{more}</p>" if more else ""}</article>')
+        details = ''.join(f'<p class=details>{escape(line)}</p>' for line in t(details_it,details_en).splitlines())
+        chrono.append(f'<article class="entry"><div class="date">{t(dateit,dateen)}</div><h3>{t(degreeit,degreeen)}</h3><p>{t(inst_it,inst_en)}</p>{details}</article>')
     events=[]
     for iso,it,en_date,title,inst_it,inst_en,link in TALKS:
         inst=escape(t(inst_it,inst_en))
@@ -66,7 +73,9 @@ def build(lang):
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Federico Thiella · {t('Geometria complessa','Complex geometry')}</title>
 <meta name="description" content="{description}"><meta name="theme-color" content="#faf9f6">
-<link rel="alternate" hreflang="it" href="{prefix}index.html"><link rel="alternate" hreflang="en" href="{prefix}en/index.html">
+<link rel="canonical" href="{canonical}">
+{alternates}
+<script src="{prefix}assets/language.js"></script>
 <link rel="icon" href="{prefix}assets/favicon.png" type="image/png">
 <link rel="stylesheet" href="{prefix}assets/style.css">
 <script src="{prefix}assets/site.js" defer></script>
@@ -85,7 +94,7 @@ def build(lang):
 <p class="position">{t("Dottorando in Matematica","PhD student in Mathematics")}</p>
 <p class="university">{t("Università degli Studi di Firenze","University of Florence")}</p>
 </div>
-<div class="research"><p class="blurb">{t("Studio le varietà complesse non kähleriane. Mi interessano in particolare le varietà LVMB, le metriche hermitiane speciali e la geometria torica.","I study non-Kähler complex manifolds. My research focuses on LVMB manifolds, special Hermitian metrics and toric geometry.")}</p>
+<div class="research"><p class="blurb">{t("Studio varietà complesse non kähleriane. Mi interessano in particolare le varietà LVMB, le metriche hermitiane speciali e la geometria torica.","I study non-Kähler complex geometry. My research focuses on LVMB manifolds, special Hermitian metrics and toric geometry.")}</p>
 <div class="actions"><a class="btn primary" href="#curriculum">{icon("doc")}Curriculum vitae</a><a class="btn secondary" href="mailto:{EMAIL}">{icon("mail")}{t("Contattami","Email me")}</a></div></div>
 
 </div></section>
@@ -94,5 +103,16 @@ def build(lang):
 </body></html>'''
 
 if __name__ == '__main__':
-    (root/'index.html').write_text(build('it'))
-    (root/'en/index.html').write_text(build('en'))
+    for lang, path in PAGES.items():
+        (root / path).write_text(build(lang), encoding='utf-8')
+
+    (root / 'robots.txt').write_text(
+        f'User-agent: *\nAllow: /\n\nSitemap: {SITE_URL}/sitemap.xml\n',
+        encoding='utf-8',
+    )
+    urls = '\n'.join(f'  <url><loc>{SITE_URL}/{path}</loc></url>' for path in PAGES.values())
+    (root / 'sitemap.xml').write_text(
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        f'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}\n</urlset>\n',
+        encoding='utf-8',
+    )

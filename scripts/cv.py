@@ -56,8 +56,8 @@ for language in ('it','en'):
     for dit,den,tit,ten,iit,ien,mit,men in CV:
         para(f'{t(dit,den)}　 {t(tit,ten)}'.replace('　',' · '),'SansBold',10.1)
         para(t(iit,ien),size=10)
-        if mit:
-            para(t(mit,men),size=9.3,color=grey)
+        for line in t(mit,men).splitlines():
+            para(escape(line),size=9.3,color=grey)
         top-=4
     heading('Preprint' if language=='it' else 'Preprints')
     for idx,title,dt_it,dt_en,*rest in PAPERS:
