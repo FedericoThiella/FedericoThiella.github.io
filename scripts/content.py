@@ -24,6 +24,8 @@ TALKS = [
     ("2025-06-17","17 giugno 2025","17 June 2025","Special metrics on generalized Calabi–Eckmann fibrations","Aarhus University","Aarhus University","https://projects.au.dk/cmcg/seminars-at-au")
 ]
 EMAIL="federico.thiella@unifi.it"
+ORCID="https://orcid.org/0009-0004-1553-3296"
+ZBMATH="https://zbmath.org/authors/thiella.federico"
 SPIE="https://sites.google.com/unifi.it/seminari-dottorandi-dimai/homepage"
 VISITS = [
     ("10 maggio – 21 giugno 2025", "10 May – 21 June 2025", "Aarhus University",

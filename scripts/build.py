@@ -1,6 +1,6 @@
 from html import escape
 from pathlib import Path
-from content import PAPERS, CV, TALKS, EMAIL, SPIE, VISITS
+from content import PAPERS, CV, TALKS, EMAIL, ORCID, ZBMATH, SPIE, VISITS
 
 base = Path(__file__).resolve().parents[1]
 root = base / 'dist' if (base / 'dist').is_dir() else base
@@ -99,7 +99,18 @@ def build(lang):
 
 </div></section>
 {pubsection}{cvsection}{talksection}{visitsection}
-</main><footer><div class="wrap foot"><div><div class="footer-name">Federico Thiella</div><p>{dept}<br>{t("Università degli Studi di Firenze","University of Florence")}</p></div><div class="foot-contact"><a href="mailto:{EMAIL}">{EMAIL}</a><a class="toplink" href="#profilo">{t("Torna al profilo","Back to profile")}</a></div></div></footer>
+</main>
+<footer><div class="wrap foot">
+<div><div class="footer-name">Federico Thiella</div><p>{dept}<br>{t("Università degli Studi di Firenze","University of Florence")}</p></div>
+<div class="foot-contact">
+<a href="mailto:{EMAIL}">{EMAIL}</a>
+<div class="foot-profiles">
+<a href="{ORCID}" rel="me"><img src="{prefix}assets/orcid.svg" width="16" height="16" alt="">ORCID</a>
+<a href="{ZBMATH}" rel="me"><img src="{prefix}assets/zbmath.svg" width="16" height="16" alt="">zbMATH Open</a>
+</div>
+<a class="toplink" href="#profilo">{t("Torna al profilo","Back to profile")}</a>
+</div>
+</div></footer>
 </body></html>'''
 
 if __name__ == '__main__':

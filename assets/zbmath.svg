@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="95.5 1 17 17">
+  <!-- Symbol from https://zbmath.org/static/img/logo-zbMATH-open-small.svg -->
+  <rect x="95.5" y="1" width="17" height="17" fill="#fff"/>
+  <rect x="95.76" y="1.27" width="6.88" height="6.85" fill="#777a7b"/>
+  <rect x="102.64" y="8.13" width="9.62" height="9.58" fill="#a62055"/>
+  <rect x="95.76" y="1.32" width="16.49" height="16.42" fill="none" stroke="#1d1d1b" stroke-width=".25"/>
+  <line x1="102.64" y1="1.33" x2="102.64" y2="17.79" stroke="#1d1d1b" stroke-width=".25"/>
+  <line x1="95.8" y1="8.12" x2="112.29" y2="8.12" stroke="#1d1d1b" stroke-width=".25"/>
+</svg>
